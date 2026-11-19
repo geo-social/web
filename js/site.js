@@ -47,7 +47,10 @@
     topicButtons.forEach((button) => {
       button.addEventListener('click', () => {
         activeTopic = button.dataset.topicFilter || 'all';
-        topicButtons.forEach((item) => item.classList.toggle('active', item === button));
+        topicButtons.forEach((item) => {
+          item.classList.toggle('active', item === button);
+          item.setAttribute('aria-pressed', String(item === button));
+        });
         applyFilters();
       });
     });

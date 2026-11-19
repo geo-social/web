@@ -15,8 +15,8 @@
 <title>Page not found | Geo-Social Lab</title>
 <meta name="robots" content="noindex, follow"/>
 <link href="https://www.geo-social.com/404.html" rel="canonical"/>
-<link href="img/logo/LogoSquare.png" rel="icon" type="image/png"/>
-<link href="css/site.css" rel="stylesheet"/>
+<link href="/img/logo/LogoSquare.png" rel="icon" type="image/png"/>
+<link href="/css/site.css" rel="stylesheet"/>
 <script>
 (function () {
   var path = window.location.pathname;
@@ -25,12 +25,13 @@
   var redirects = {
     'teaching': '/',
     'caglarkoylu': '/#team',
-    'taxonomy/term/5': '/',
+    'taxonomy/term/5': '/news.html',
     'node/14': '/news.html',
     '/node/15': '/news.html',
-    'treets': '/apps/treets/'
+    'treets': '/tools.html'
   };
-  if (q && redirects[q]) window.location.replace(redirects[q]);
+  if (q && Object.prototype.hasOwnProperty.call(redirects, q)) window.location.replace(redirects[q]);
+  if (/Koylu_Kasakoff_Torkashvand_Historical_Methods_preprint_2025\.pdf/i.test(path)) window.location.replace('/docs/Koylu_Kasakoff_Torkashvand_2025_Historical_Methods.pdf');
   if (/Sit_Koylu_Demir_2019_Identifying.*Hurricane.*Irma\.pdf/i.test(path)) window.location.replace('/docs/Sit_Koylu_Demir_2019_Hurricane_Irma.pdf');
   if (/Koylu_et_al_2018_Analysis.*Patient.*Mobility.*\.pdf/i.test(path)) window.location.replace('/docs/Koylu_et_al_2018_Patient_Mobility.pdf');
 })();
