@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-368YNK3Q5Y"></script>
@@ -9,11 +10,120 @@
 
   gtag('config', 'G-368YNK3Q5Y');
 </script>
-	<meta http-equiv="refresh" content="0; URL='https://geosocialweb.geography.uiowa.edu/topicviz/mentiontopics.html'" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopicViz: election and civil rights topics on Twitter, 2015–2016 | Geo-Social Lab</title>
+<meta name="description" content="Explore how election and civil rights conversations on Twitter changed across U.S. counties from August 2015 to November 2016. Companion to Koylu (2019), International Journal of Geographical Information Science.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.geo-social.com/topicviz/mentiontopics.html">
+<meta name="citation_title" content="Modeling and visualizing semantic and spatio-temporal evolution of topics in interpersonal communication on Twitter">
+<meta name="citation_author" content="Koylu, Caglar">
+<meta name="citation_doi" content="10.1080/13658816.2018.1458987">
+<link rel="icon" type="image/svg+xml" href="mentiontopics/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="mentiontopics/app.css">
+<link rel="preload" href="mentiontopics/topics.json" as="fetch" crossorigin>
 </head>
-
 <body>
+<header class="topbar">
+  <h1><img src="mentiontopics/mark.svg" alt="" width="26" height="26">TopicViz</h1>
+  <p class="tagline">Election and civil rights conversations on Twitter, Aug 2015 – Nov 2016</p>
+  <a class="cite-link" href="https://doi.org/10.1080/13658816.2018.1458987" target="_blank" rel="noopener" title="Read the paper">Koylu (2019), <i>IJGIS</i> 33(4) <span aria-hidden="true">↗</span></a>
+  <a class="lab" href="https://www.geo-social.com/"><img src="mentiontopics/geosocial-logo.png" alt="Geo-Social Lab" height="28"></a>
+</header>
 
+<main class="layout">
+  <aside class="card panel">
+    <div class="tabs" role="tablist" aria-label="Side panel">
+      <button role="tab" id="tab-topics" aria-controls="pane-topics" aria-selected="true">Topics</button>
+      <button role="tab" id="tab-findings" aria-controls="pane-findings" aria-selected="false" tabindex="-1">Findings</button>
+      <button role="tab" id="tab-paper" aria-controls="pane-paper" aria-selected="false" tabindex="-1">Method &amp; paper</button>
+    </div>
+
+    <section role="tabpanel" id="pane-topics" aria-labelledby="tab-topics">
+      <p class="hint" id="topics-hint">Larger words are more frequent. Select a cloud to map its topic; select a word to trace it through time.</p>
+      <div id="clouds"></div>
+    </section>
+
+    <section role="tabpanel" id="pane-findings" aria-labelledby="tab-findings" class="prose" hidden>
+      <p>Four periods discussed in <a href="https://doi.org/10.1080/13658816.2018.1458987" target="_blank" rel="noopener">Koylu (2019)</a>. Select one to see it in the charts.</p>
+      <div id="findings"></div>
+      <h2>Across the whole period</h2>
+      <p>Civil rights conversations were generally the more prevalent of the two and spread across the country. Election conversations formed local hot spots that shifted with primaries, debates and other events.</p>
+      <p>Most of these exchanges were discussions among people with differing views, including among supporters of different Democratic candidates.</p>
+    </section>
+
+    <section role="tabpanel" id="pane-paper" aria-labelledby="tab-paper" class="prose" hidden>
+      <h2>Cite this work</h2>
+      <p class="citation" id="citation">Koylu, C. (2019). Modeling and visualizing semantic and spatio-temporal evolution of topics in interpersonal communication on Twitter. <i>International Journal of Geographical Information Science</i>, <i>33</i>(4), 805–832. <a href="https://doi.org/10.1080/13658816.2018.1458987" target="_blank" rel="noopener">https://doi.org/10.1080/13658816.2018.1458987</a></p>
+      <p class="row">
+        <button class="btn" id="copy-citation">Copy citation</button>
+        <button class="btn" id="copy-bibtex">Copy BibTeX</button>
+        <a class="btn" href="https://www.geo-social.com/docs/Koylu_2019_Modeling%20and%20visualizing%20semantic%20and%20spatio%20temporal%20evolution%20of%20topics%20in%20interpersonal%20communication%20on%20Twitter.pdf" target="_blank" rel="noopener">PDF</a>
+      </p>
+      <h2>Data</h2>
+      <dl class="facts">
+        <div><dt>898 million</dt><dd>geo-located tweets, contiguous U.S.</dd></div>
+        <div><dt>7.3 million</dt><dd>users</dd></div>
+        <div><dt>~225,000</dt><dd>reciprocal pairs a month, on average</dd></div>
+        <div><dt>30</dt><dd>overlapping one-month intervals</dd></div>
+      </dl>
+      <p>Only <b>reciprocal</b> communication is analyzed: pairs of users who mentioned or replied to each other. Tweets were collected with the Twitter Streaming API from August 1, 2015 to November 15, 2016.</p>
+      <h2>How the topics were made</h2>
+      <ol>
+        <li><b>Chat histories.</b> All tweets exchanged by a pair within an interval form one document.</li>
+        <li><b>Topic model.</b> A separate LDA model extracts 50 topics from each interval, 1,500 in total.</li>
+        <li><b>Topic chains.</b> Topics whose words are at least 80% similar (cosine similarity) are linked, and community detection groups them into chains. This page shows two of them: <b>elections</b> and <b>civil rights</b>.</li>
+        <li><b>Merged topics.</b> A topic is merged when it is at least 80% similar to both chains in the previous and next intervals.</li>
+        <li><b>Mapping.</b> Each county’s value is the average probability of the topic among the user pairs connected to the county and, where pairs are few, to similar nearby counties.</li>
+      </ol>
+      <h2>Reading the charts</h2>
+      <ul>
+        <li><b>Bars</b> show the probability of each topic in the whole model for that interval.</li>
+        <li><b>Map classes</b> are eight quantiles computed over all topics and intervals together, so shades can be compared between any two maps.</li>
+        <li><b>Intervals overlap</b> by about two weeks, so neighboring bars share tweets.</li>
+        <li><b>County values are smoothed</b>, so neighboring counties are not independent.</li>
+        <li>Words come directly from tweets and may be offensive.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <section class="card time" aria-labelledby="interval">
+    <div class="time-head">
+      <div class="row controls">
+        <button class="icon-btn" id="prev" aria-label="Previous interval" title="Previous interval (←)"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="icon-btn primary" id="play" aria-label="Play" title="Play (space)"><svg viewBox="0 0 16 16"><path class="i-play" d="M5 3v10l8-5z"/><path class="i-pause" d="M5 3v10M11 3v10"/></svg></button>
+        <button class="icon-btn" id="next" aria-label="Next interval" title="Next interval (→)"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <div><h2 id="interval" aria-live="polite">Loading…</h2><p class="hint" id="pairs">&nbsp;</p></div>
+      <button class="chip" id="word-chip" hidden></button>
+      <ul class="legend" aria-label="Topic groups">
+        <li><i style="background:var(--elections)"></i>Elections</li>
+        <li><i style="background:var(--merged)"></i>Merged</li>
+        <li><i style="background:var(--rights)"></i>Civil rights</li>
+      </ul>
+    </div>
+    <div id="bars"></div>
+    <input type="range" id="slider" min="1" max="30" value="1" step="1" aria-label="Time interval">
+  </section>
+
+  <section class="card map" aria-label="County map">
+    <div class="map-head">
+      <label for="topic-select">Map topic</label>
+      <span class="select-wrap"><i id="topic-swatch"></i><select id="topic-select"></select></span>
+      <button class="btn" id="csv" title="Download the mapped county values">Download CSV</button>
+    </div>
+    <div id="map"><canvas id="canvas" role="img" aria-label="County map of topic probability"></canvas>
+      <p id="status" role="status">Loading map…</p>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit map to view" title="Fit to view"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button></div>
+      <div class="map-legend"><b>Topic probability</b><div id="classes"></div></div>
+    </div>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>TopicViz needs JavaScript.</noscript>
+<script src="mentiontopics/app.js" defer></script>
 </body>
 </html>
