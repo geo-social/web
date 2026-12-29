@@ -1,6 +1,6 @@
 # Geo-Social Lab SEO redirects. Use only on Netlify-compatible hosting.
 /index.html  /  301
-/?q=teaching  /  301
+/?q=teaching  /teaching.html  301
 /?q=caglarkoylu  /#team  301
 /?q=treets  /tools.html  301
 /?q=node/14  /news.html  301
