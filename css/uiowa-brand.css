@@ -97,6 +97,7 @@ body { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
 .course-banner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; scroll-margin-top: 94px; }
 .course-art { background: #0d0d0d; display: grid; place-items: center; }
 .course-art-web { background: #07202c; }
+.course-art-navy { background: #021829; }
 .course-art img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 .course-body { padding: 28px 32px; }
 .course-body h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 8px; }
