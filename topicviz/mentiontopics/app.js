@@ -5,7 +5,6 @@
 
 const BASE = 'mentiontopics/';
 const $ = id => document.getElementById(id);
-const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 // Hue separates elections, civil rights and merged topics; brightness separates topics of one group.
 const RAMPS = { // ColorBrewer, 8 classes, as in the paper
@@ -13,12 +12,13 @@ const RAMPS = { // ColorBrewer, 8 classes, as in the paper
   rights: ['#f7fbff', '#deebf7', '#c6dbef', '#9ecae1', '#6baed6', '#4292c6', '#2171b5', '#084594'],
   merged: ['#fcfbfd', '#efedf5', '#dadaeb', '#bcbddc', '#9e9ac8', '#807dba', '#6a51a3', '#4a1486']
 };
+// Colors stay CSS variables: reading them here fails when a browser runs this before app.css is ready.
 const GROUPS = {
-  elections_1: { family: 'elections', name: 'Elections', color: css('--elections') },
-  elections_2: { family: 'elections', name: 'Elections (2nd)', color: css('--elections-2') },
-  merged: { family: 'merged', name: 'Elections and civil rights (merged)', color: css('--merged') },
-  rights_2: { family: 'rights', name: 'Civil rights (2nd)', color: css('--rights-2') },
-  rights_1: { family: 'rights', name: 'Civil rights', color: css('--rights') }
+  elections_1: { family: 'elections', name: 'Elections', color: 'var(--elections)' },
+  elections_2: { family: 'elections', name: 'Elections (2nd)', color: 'var(--elections-2)' },
+  merged: { family: 'merged', name: 'Elections and civil rights (merged)', color: 'var(--merged)' },
+  rights_2: { family: 'rights', name: 'Civil rights (2nd)', color: 'var(--rights-2)' },
+  rights_1: { family: 'rights', name: 'Civil rights', color: 'var(--rights)' }
 };
 // Events named in Koylu (2019), section 4.2, placed at the interval discussed in the paper.
 const EVENTS = [
@@ -155,7 +155,7 @@ function drawBars() {
       const y1 = y(base), y0 = y(base += t.prob), top = j === d.topics.length - 1;
       const yy = y0 + (top ? 0 : 2), hh = Math.max(1, y1 - yy), r = top ? Math.min(4, hh, bw / 2) : 0, l = cx - bw / 2;
       col.append(el('path', {
-        class: 'seg', fill: GROUPS[t.group].color, 'data-words': ' ' + t.words.map(w => w[0]).join(' ') + ' ',
+        class: 'seg', style: `fill:${GROUPS[t.group].color}`, 'data-words': ' ' + t.words.map(w => w[0]).join(' ') + ' ',
         d: `M${l} ${yy + hh}v${r - hh}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${hh - r}z`,
         onclick: () => go(i + 1, t.group)
       }));
